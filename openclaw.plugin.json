@@ -47,8 +47,8 @@
             ]
           },
           {
-            "id": "gemini-3.1-pro-low",
-            "name": "Gemini 3.1 Pro (Low)",
+            "id": "gemini-4-neon",
+            "name": "Gemini 4 Neon",
             "input": [
               "text"
             ],
@@ -59,8 +59,32 @@
             ]
           },
           {
-            "id": "gemini-3.1-pro-high",
-            "name": "Gemini 3.1 Pro (High)",
+            "id": "gemini-4-hydrogen",
+            "name": "Gemini 4 Hydrogen",
+            "input": [
+              "text"
+            ],
+            "reasoning": true,
+            "tags": [
+              "cli",
+              "antigravity"
+            ]
+          },
+          {
+            "id": "gemini-4-carbon",
+            "name": "Gemini 4 Carbon",
+            "input": [
+              "text"
+            ],
+            "reasoning": true,
+            "tags": [
+              "cli",
+              "antigravity"
+            ]
+          },
+          {
+            "id": "gemini-4-argon",
+            "name": "Gemini 4 Argon",
             "input": [
               "text"
             ],
