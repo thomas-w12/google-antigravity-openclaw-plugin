@@ -15,6 +15,11 @@ describe('OpenClaw plugin manifest', () => {
     );
 
     expect(manifest.syntheticAuthRefs).toEqual(['google-antigravity-cli']);
+    expect(
+      manifest.modelCatalog.providers['google-antigravity-cli'].models.map(
+        (model: { id: string }) => model.id,
+      ),
+    ).toEqual(['gemini-4-hydrogen', 'gemini-4-neon', 'gemini-4-carbon']);
   });
 
   it('uses the ACP package runtime executable', async () => {
@@ -29,6 +34,38 @@ describe('OpenClaw plugin manifest', () => {
     expect(cliPath).toContain('google-antigravity-acp');
     expect(cliPath).toMatch(/dist[\/]one-shot-cli\.js$/);
     await access(cliPath!);
+  });
+
+  it('forwards supported thinking levels including xhigh as --effort', () => {
+    let backend:
+      | {
+          resolveExecutionArgs: (ctx: {
+            baseArgs: string[];
+            thinkingLevel?: string;
+          }) => string[];
+        }
+      | undefined;
+    plugin.register({
+      registerCliBackend(value: unknown) {
+        backend = value as typeof backend;
+      },
+    } as never);
+
+    for (const level of ['low', 'medium', 'high', 'xhigh']) {
+      expect(
+        backend?.resolveExecutionArgs({
+          baseArgs: ['cli.js', '--model', 'gemini-4-hydrogen'],
+          thinkingLevel: level,
+        }),
+      ).toEqual(['cli.js', '--model', 'gemini-4-hydrogen', '--effort', level]);
+    }
+
+    expect(
+      backend?.resolveExecutionArgs({
+        baseArgs: ['cli.js', '--model', 'gemini-4-hydrogen'],
+        thinkingLevel: 'minimal',
+      }),
+    ).toEqual(['cli.js', '--model', 'gemini-4-hydrogen']);
   });
 });
 

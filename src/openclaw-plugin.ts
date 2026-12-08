@@ -16,7 +16,7 @@ import {
 } from 'openclaw/plugin-sdk/plugin-entry';
 
 const BACKEND_ID = 'google-antigravity-cli';
-const DEFAULT_MODEL = 'gemini-4-hydrogen-low';
+const DEFAULT_MODEL = 'gemini-4-hydrogen';
 const require = createRequire(import.meta.url);
 
 type ToolAvailability = {
@@ -344,7 +344,12 @@ function buildBackend(): Parameters<OpenClawPluginApi['registerCliBackend']>[0] 
         args.push('--no-skip-permissions', '--disable-slash-commands');
       }
       const effort = ctx.thinkingLevel;
-      if (effort === 'low' || effort === 'medium' || effort === 'high') {
+      if (
+        effort === 'low' ||
+        effort === 'medium' ||
+        effort === 'high' ||
+        effort === 'xhigh'
+      ) {
         args.push('--effort', effort);
       }
       return args;

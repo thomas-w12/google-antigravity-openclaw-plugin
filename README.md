@@ -29,11 +29,11 @@ Select a model and require the plugin-owned runtime:
     entries: {
       fast: {
         model: {
-          primary: "google-antigravity-cli/gemini-4-hydrogen-low",
+          primary: "google-antigravity-cli/gemini-4-hydrogen",
           fallbacks: [],
         },
         models: {
-          "google-antigravity-cli/gemini-4-hydrogen-low": {
+          "google-antigravity-cli/gemini-4-hydrogen": {
             agentRuntime: { id: "google-antigravity-cli" },
           },
         },

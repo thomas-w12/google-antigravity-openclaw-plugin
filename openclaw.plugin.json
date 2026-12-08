@@ -8,51 +8,24 @@
   "modelCatalog": {
     "providers": {
       "google-antigravity-cli": {
-        "defaultModel": "gemini-4-hydrogen-low",
+        "defaultModel": "gemini-4-hydrogen",
         "models": [
           {
-            "id": "gemini-4-hydrogen-high",
-            "name": "Gemini 4 Hydrogen (High)",
+            "id": "gemini-4-hydrogen",
+            "name": "Gemini 4 Hydrogen",
             "input": [
               "text"
             ],
             "reasoning": true,
-            "tags": [
-              "cli",
-              "antigravity"
-            ]
-          },
-          {
-            "id": "gemini-4-hydrogen-xhigh",
-            "name": "Gemini 4 Hydrogen (XHigh)",
-            "input": [
-              "text"
-            ],
-            "reasoning": true,
-            "tags": [
-              "cli",
-              "antigravity"
-            ]
-          },
-          {
-            "id": "gemini-4-hydrogen-medium",
-            "name": "Gemini 4 Hydrogen (Medium)",
-            "input": [
-              "text"
-            ],
-            "reasoning": true,
-            "tags": [
-              "cli",
-              "antigravity"
-            ]
-          },
-          {
-            "id": "gemini-4-hydrogen-low",
-            "name": "Gemini 4 Hydrogen (Low)",
-            "input": [
-              "text"
-            ],
-            "reasoning": true,
+            "thinkingLevelMap": {
+              "off": null,
+              "minimal": null,
+              "low": "low",
+              "medium": "medium",
+              "high": "high",
+              "xhigh": "xhigh",
+              "max": null
+            },
             "tags": [
               "cli",
               "antigravity"
@@ -65,18 +38,15 @@
               "text"
             ],
             "reasoning": true,
-            "tags": [
-              "cli",
-              "antigravity"
-            ]
-          },
-          {
-            "id": "gemini-4-hydrogen",
-            "name": "Gemini 4 Hydrogen",
-            "input": [
-              "text"
-            ],
-            "reasoning": true,
+            "thinkingLevelMap": {
+              "off": null,
+              "minimal": null,
+              "low": "low",
+              "medium": "medium",
+              "high": "high",
+              "xhigh": "xhigh",
+              "max": null
+            },
             "tags": [
               "cli",
               "antigravity"
@@ -89,18 +59,15 @@
               "text"
             ],
             "reasoning": true,
-            "tags": [
-              "cli",
-              "antigravity"
-            ]
-          },
-          {
-            "id": "gemini-4-argon",
-            "name": "Gemini 4 Argon",
-            "input": [
-              "text"
-            ],
-            "reasoning": true,
+            "thinkingLevelMap": {
+              "off": null,
+              "minimal": null,
+              "low": "low",
+              "medium": "medium",
+              "high": "high",
+              "xhigh": "xhigh",
+              "max": null
+            },
             "tags": [
               "cli",
               "antigravity"
