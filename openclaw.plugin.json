@@ -8,11 +8,11 @@
   "modelCatalog": {
     "providers": {
       "google-antigravity-cli": {
-        "defaultModel": "gemini-3.8-flash-low",
+        "defaultModel": "gemini-4-hydrogen-low",
         "models": [
           {
-            "id": "gemini-3.8-flash-low",
-            "name": "Gemini 3.8 Flash (Low)",
+            "id": "gemini-4-hydrogen-high",
+            "name": "Gemini 4 Hydrogen (High)",
             "input": [
               "text"
             ],
@@ -23,8 +23,8 @@
             ]
           },
           {
-            "id": "gemini-3.8-flash-medium",
-            "name": "Gemini 3.8 Flash (Medium)",
+            "id": "gemini-4-hydrogen-xhigh",
+            "name": "Gemini 4 Hydrogen (XHigh)",
             "input": [
               "text"
             ],
@@ -35,8 +35,20 @@
             ]
           },
           {
-            "id": "gemini-3.8-flash-high",
-            "name": "Gemini 3.8 Flash (High)",
+            "id": "gemini-4-hydrogen-medium",
+            "name": "Gemini 4 Hydrogen (Medium)",
+            "input": [
+              "text"
+            ],
+            "reasoning": true,
+            "tags": [
+              "cli",
+              "antigravity"
+            ]
+          },
+          {
+            "id": "gemini-4-hydrogen-low",
+            "name": "Gemini 4 Hydrogen (Low)",
             "input": [
               "text"
             ],

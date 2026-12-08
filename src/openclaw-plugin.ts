@@ -16,7 +16,7 @@ import {
 } from 'openclaw/plugin-sdk/plugin-entry';
 
 const BACKEND_ID = 'google-antigravity-cli';
-const DEFAULT_MODEL = 'gemini-3.8-flash-low';
+const DEFAULT_MODEL = 'gemini-4-hydrogen-low';
 const require = createRequire(import.meta.url);
 
 type ToolAvailability = {
@@ -193,6 +193,7 @@ export async function prepareExactToolHome(params: {
 
 type ParsedEvent =
   | { kind: 'text'; text: string }
+  | { kind: 'thinking'; text: string }
   | {
       kind: 'toolStart';
       toolCallId: string;
@@ -234,6 +235,9 @@ export function parseAntigravityJsonlEvent(line: string): ParsedEvent {
   }
   if (event.type === 'text' && typeof event.text === 'string') {
     return { kind: 'text', text: event.text };
+  }
+  if (event.type === 'thinking' && typeof event.text === 'string') {
+    return { kind: 'thinking', text: event.text };
   }
   if (
     event.type === 'tool_start' &&
@@ -345,6 +349,7 @@ function buildBackend(): Parameters<OpenClawPluginApi['registerCliBackend']>[0] 
       }
       return args;
     },
+    autoSelectAuthProfile: false,
     async prepareExecution(ctx) {
       if (!ctx.toolAvailability) return;
       const exactHome = await prepareExactToolHome({
